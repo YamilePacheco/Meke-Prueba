@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | MEKE Card Collector</title>
+    <link rel="stylesheet" href="CSS/carrito.css">
+    <script src="Javascript/carrito.js" defer></script>
+    <script src="Javascript/components.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap"
+    rel="stylesheet"
+>
+<div id="header"></div>
+
+</head>
+<body>
+
+    <main class="cart-container">
+        <header class="cart-header">
+            <a href="index.html" class="back-link">← Volver a MEKE</a>
+            <h1>Tu colección te espera</h1>
+            <p>Revisa tus productos y prepara tu apartado.</p>
+        </header>
+
+        <!-- BANNER INTERACTIVO -->
+        <nav class="cart-steps" aria-label="Etapas del apartado">
+            <button class="step active" data-step="resumen" aria-current="step">
+                <span class="step-number">01</span>
+                <span class="step-label">Resumen</span>
+            </button>
+
+            <button class="step" data-step="datos">
+                <span class="step-number">02</span>
+                <span class="step-label">Datos</span>
+            </button>
+
+            <button class="step" data-step="apartado">
+                <span class="step-number">03</span>
+                <span class="step-label">Apartado</span>
+            </button>
+        </nav>
+
+        <!-- PASO 1: RESUMEN -->
+        <section class="cart-panel active" id="resumen">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">PASO 01</span>
+                    <h2>Tu selección</h2>
+                    <p>Estos son los productos que quieres apartar.</p>
+                </div>
+            </div>
+
+            <div class="cart-layout">
+                <div class="product-list">
+
+                    <!-- PRODUCTO DE EJEMPLO -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://placehold.co/140x140/e9e7fa/62648a?text=Producto"
+                                 alt="Imagen del producto">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Nombre del producto</h3>
+                            <p>Descripción del producto</p>
+                            <span class="product-price">$500.00</span>
+
+                            <label class="quantity-label">
+                                Cantidad
+                                <input class="quantity" type="number"
+                                       min="1" max="99" value="1">
+                            </label>
+                        </div>
+
+                        <button class="remove-product" type="button"
+                                aria-label="Eliminar producto">×</button>
+                    </article>
+
+                    <p class="empty-cart" hidden>
+                        Tu carrito está vacío. ¡Es hora de encontrar algo para tu colección!
+                    </p>
+                </div>
+
+                <aside class="summary-card">
+                    <h3>Detalles del apartado</h3>
+
+                    <div class="summary-line">
+                        <span>Total de productos</span>
+                        <strong id="product-count">1</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Total de compra</span>
+                        <strong id="cart-total">$500.00</strong>
+                    </div>
+
+                    <div class="summary-line deposit-line">
+                        <span>Anticipo mínimo (10%)</span>
+                        <strong id="cart-deposit">$50.00</strong>
+                    </div>
+
+                    <p class="summary-note">
+                        El anticipo se coordinará después de solicitar el apartado.
+                    </p>
+
+                    <button class="primary-button next-step" type="button"
+                            data-next="datos">
+                        Continuar con mis datos →
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PASO 2: DATOS -->
+        <section class="cart-panel" id="datos" hidden>
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">PASO 02</span>
+                    <h2>Datos del titular</h2>
+                    <p>Completa tus datos para registrar el apartado.</p>
+                </div>
+            </div>
+
+            <form id="customer-form" class="customer-form">
+                <div class="form-grid">
+                    <label>
+                        Nombre completo*
+                        <input type="text" name="nombre"
+                               autocomplete="name" required>
+                    </label>
+
+                    <label>
+                        Edad*
+                        <input type="number" name="edad"
+                               min="18" max="120" required>
+                    </label>
+
+                    <label>
+                        Número de teléfono*
+                        <input type="tel" name="telefono"
+                               autocomplete="tel" required>
+                    </label>
+
+                    <label>
+                        Correo electrónico*
+                        <input type="email" name="correo"
+                               autocomplete="email" required>
+                    </label>
+                </div>
+
+                <p class="form-note">
+                    Los datos deberán coincidir con la identificación oficial
+                    de la persona titular del apartado.
+                </p>
+
+                <div class="form-actions">
+                    <button class="secondary-button" type="button"
+                            data-next="resumen">← Regresar</button>
+                    <button class="primary-button" type="submit">
+                        Continuar al apartado →
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- PASO 3: APARTADO -->
+        <section class="cart-panel" id="apartado" hidden>
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">PASO 03</span>
+                    <h2>¡Casi es tuyo!</h2>
+                    <p>Revisa los detalles antes de solicitar tu apartado.</p>
+                </div>
+            </div>
+
+            <div class="reservation-card">
+                <div class="reservation-icon">✦</div>
+                <h3>Resumen de tu apartado</h3>
+
+                <div class="reservation-details">
+                    <p><span>Titular</span><strong id="confirm-name">—</strong></p>
+                    <p><span>Correo</span><strong id="confirm-email">—</strong></p>
+                    <p><span>Total de productos</span><strong id="confirm-count">1</strong></p>
+                    <p><span>Total de compra</span><strong id="confirm-total">$500.00</strong></p>
+                    <p><span>Anticipo mínimo</span><strong id="confirm-deposit">$50.00</strong></p>
+                </div>
+
+                <p class="summary-note">
+                    Después de solicitar el apartado, deberás coordinar
+                    el pago del anticipo mediante WhatsApp.
+                </p>
+
+                <div class="form-actions">
+                    <button class="secondary-button" type="button"
+                            data-next="datos">← Regresar</button>
+                    <button class="primary-button" id="reserve-button"
+                            type="button">Solicitar apartado</button>
+                </div>
+
+                <p id="reservation-message" class="reservation-message"
+                   role="status" hidden></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- POP-UP OBLIGATORIO DE TÉRMINOS -->
+    <div class="modal-overlay" id="terms-modal"
+         role="dialog" aria-modal="true"
+         aria-labelledby="terms-title">
+        <div class="terms-card">
+            <div class="terms-header">
+                <span class="eyebrow">MEKE CARD COLLECTOR</span>
+                <h2 id="terms-title">Términos y condiciones</h2>
+                <p>¡Aparta tus productos favoritos y recógelos en tienda!</p>
+                <p>Antes de confirmar tu apartado, toma en cuenta las siguientes condiciones:</p>
+            </div>
+
+            <div class="terms-content">
+                <h3>1. Datos del titular del apartado</h3>
+                <p>Los datos registrados en el formulario deberán coincidir con los de una identificación oficial vigente. Únicamente la persona cuyo nombre aparece en el pedido podrá recoger el producto, presentando su identificación oficial y el número de apartado correspondiente.</p>
+
+                <h3>2.Anticipo</h3>
+                <p>Se deberá dar un anticipo de al menos el 10% del total del producto. El anticipo se debe dar en un máximo de 3 días después de pedirlo.</p>
+
+                <h3>3.Plazo para recoger en tienda</h3>
+                <p>El tiempo para recoger el producto es de un máximo de 2 semanas, se debe recoger directamente en tienda y completar el 100% del pago.</p>
+                <p>Durante esas 2 semanas se puede completar el 50% del precio del producto (contando el anticipo) para tener 30 días de garantia de apartado (incluyendo las 2 semanas ya transcurridas). Se puede pedir el apartado de 30 días con el 50% del anticipo desde el inicio.</p>
+                <p>Si en esas 2 semanas o 30 días no se recoge el producto, se perderá la TOTALIDAD del apartado SIN DEVOLUCIÓN</p>
+
+                <h3>4.Medio de pago</h3>
+                <p>Después de apartar el producto desde la página web, se le mandará un mensaje vía WhatsApp para proceder con el pago del anticipo y confirmar el pedido.</p>
+
+                <p class="terms-closing">
+                    Al confirmar tu apartado, declaras haber leído y aceptado estas condiciones.
+                </p>
+            </div>
+
+            <label class="accept-terms">
+                <input type="checkbox" id="accept-checkbox">
+                <span>He leído y acepto los términos y condiciones. Entiendo que debo pagar el anticipo y recoger el pedido en el tiempo establecido, de lo contrario el pedido será cancelado y el anticipo se perderá, sin posibilidad de devolucion.</span>
+            </label>
+
+            <button class="primary-button terms-button"
+                    id="accept-terms-button" type="button" disabled>
+                Aceptar y entrar al carrito →
+            </button>
+        </div>
+    </div>
+<div id="footer"></div>
+</body>
+</html>

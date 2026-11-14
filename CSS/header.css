@@ -1,0 +1,824 @@
+/* =========================================
+   HEADER - MEKE CARD COLLECTOR
+========================================= */
+/* Tipografía general */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+ 
+body{
+     font-family: "Nunito", sans-serif;
+}
+
+/* =========================================
+   MEKE CARD COLLECTOR
+   HEADER
+========================================= */
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+:root {
+    --header-purple: #7D7FAA;
+    --header-white: #FFFFFF;
+}
+
+
+/* =========================================
+   RESET DEL HEADER
+========================================= */
+
+.site-header {
+    width: 100%;
+    background: var(--header-purple);
+    color: var(--header-white);
+    position: relative;
+    z-index: 1000;
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.header-container {
+    width: 100%;
+    height: 135px;
+
+    padding: 18px 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.header-logo {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 270px;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+
+.header-logo:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+
+.header-logo img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   PARTE DERECHA
+========================================= */
+
+.header-right {
+    width: min(600px, 52%);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 12px;
+
+    margin-right: 55px;
+}
+
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.main-nav {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+.main-nav a {
+    color: white;
+
+    font-size: 1.05rem;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    position: relative;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.main-nav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 10px;
+
+    transition: width 0.25s ease;
+}
+
+
+.main-nav a:hover {
+    opacity: 0.85;
+
+    transform: translateY(-1px);
+}
+
+
+.main-nav a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.search-box {
+    width: 100%;
+
+    height: 40px;
+
+    border: 2px solid white;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.search-box:focus-within {
+    background: rgba(255, 255, 255, 0.06);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+
+/* Campo */
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 15px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 0.9rem;
+}
+
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* Botón */
+
+.search-box button {
+    width: 50px;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+}
+
+
+/* Icono búsqueda */
+
+.search-icon {
+    width: 25px;
+    height: 25px;
+
+    fill: none;
+
+    stroke: white;
+
+    stroke-width: 2.5;
+
+    stroke-linecap: round;
+
+    transition:
+        transform 0.25s ease;
+}
+
+
+.search-box button:hover .search-icon {
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   BOTÓN HAMBURGUESA
+========================================= */
+
+.menu-toggle {
+    position: absolute;
+
+    top: 42px;
+    right: 2.8%;
+
+    width: 34px;
+    height: 30px;
+
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    z-index: 1100;
+}
+
+
+.menu-toggle span {
+    display: block;
+
+    width: 100%;
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: white;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/* =========================================
+   MEKE - HEADER ACTUALIZADO
+   CARRITO EN LUGAR DE HAMBURGUESA
+========================================= */
+
+/* Contenedor */
+.header-container {
+    position: relative;
+    gap: 28px;
+}
+
+/* Parte derecha */
+.header-right {
+    margin-right: 0;
+}
+
+/* Carrito */
+.cart-toggle {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: transform 0.25s ease;
+}
+
+.cart-icon {
+    width: 70px;
+    height: 70px;
+
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform 0.25s ease;
+}
+
+.cart-toggle:hover {
+    transform: translateY(-3px);
+}
+
+.cart-toggle:hover .cart-icon {
+    transform: scale(1.1);
+}
+
+.cart-toggle:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+    border-radius: 50%;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .header-right {
+        margin-right: 0;
+    }
+
+}
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media (max-width: 700px) {
+
+    .header-container {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding-right: 5%;
+    }
+
+    .header-logo {
+        width: 190px;
+    }
+
+    /* Mantener visible el menú */
+    .main-nav {
+        position: static;
+
+        width: 100%;
+        padding: 0;
+        margin-top: 5px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 15px;
+
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+
+        background: transparent;
+        border: none;
+    }
+
+    .main-nav a {
+        font-size: 0.9rem;
+    }
+
+    .header-right {
+        width: 100%;
+        margin: 0;
+        gap: 12px;
+    }
+
+    /* Carrito junto al logo */
+    .cart-toggle {
+        position: absolute;
+        top: 28px;
+        right: 5%;
+    }
+
+}
+
+/* =========================================
+   TELÉFONO PEQUEÑO
+========================================= */
+
+@media (max-width: 480px) {
+
+    .header-logo {
+        width: 175px;
+    }
+
+    .cart-toggle {
+        top: 23px;
+        right: 5%;
+    }
+
+    .main-nav {
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 0.85rem;
+    }
+
+}
+
+
+
+/* =========================================
+   MENSAJE DE BÚSQUEDA
+========================================= */
+
+.search-message {
+    position: absolute;
+
+    top: 100%;
+    right: 6%;
+
+    min-width: 250px;
+
+    padding: 12px 18px;
+
+    border-radius: 0 0 10px 10px;
+
+    background: white;
+
+    color: #444;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-8px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+
+.search-message.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .header-container {
+        height: 125px;
+
+        padding: 15px 4%;
+
+        gap: 25px;
+    }
+
+
+    .header-logo {
+        width: 230px;
+    }
+
+
+    .header-right {
+        width: 55%;
+
+        margin-right: 45px;
+
+        gap: 10px;
+    }
+
+
+    .main-nav {
+        gap: 15px;
+    }
+
+
+    .main-nav a {
+        font-size: 0.95rem;
+    }
+
+
+    .search-box {
+        height: 38px;
+    }
+
+
+    .menu-toggle {
+        width: 30px;
+        height: 27px;
+
+        top: 38px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET PEQUEÑA
+========================================= */
+
+@media (max-width: 850px) {
+
+    .header-container {
+        height: 115px;
+
+        padding: 14px 3%;
+    }
+
+
+    .header-logo {
+        width: 205px;
+    }
+
+
+    .header-right {
+        width: 58%;
+
+        margin-right: 40px;
+    }
+
+
+    .main-nav {
+        gap: 12px;
+    }
+
+
+    .main-nav a {
+        font-size: 0.85rem;
+    }
+
+
+    .search-box {
+        height: 35px;
+    }
+
+
+    .search-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media (max-width: 700px) {
+
+    .header-container {
+        height: auto;
+
+        min-height: 100px;
+
+        padding: 15px 5%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 15px;
+    }
+
+
+    /* Logo */
+
+    .header-logo {
+        width: 190px;
+    }
+
+
+    /* Botón hamburguesa */
+
+    .menu-toggle {
+        display: flex;
+
+        top: 30px;
+        right: 5%;
+
+        width: 32px;
+        height: 28px;
+    }
+
+
+    /* Contenido derecho */
+
+    .header-right {
+        width: 100%;
+
+        margin: 0;
+
+        gap: 12px;
+    }
+
+
+    /* =====================================
+       MENÚ MÓVIL
+    ===================================== */
+
+    .main-nav {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        padding: 20px 5%;
+
+        box-sizing: border-box;
+
+        background: var(--header-purple);
+
+        border-top:
+            1px solid rgba(255, 255, 255, 0.25);
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+        opacity: 0;
+
+        visibility: hidden;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+
+    .main-nav.active {
+        opacity: 1;
+
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+
+    .main-nav a {
+        font-size: 1rem;
+    }
+
+
+    /* Buscador */
+
+    .search-box {
+        height: 38px;
+
+        border-radius: 19px;
+    }
+
+
+    .search-box input {
+        font-size: 0.85rem;
+    }
+
+
+    .search-box button {
+        width: 45px;
+    }
+
+
+    .search-icon {
+        width: 23px;
+        height: 23px;
+    }
+
+}
+
+
+/* =========================================
+   TELÉFONO PEQUEÑO
+========================================= */
+
+@media (max-width: 480px) {
+
+    .header-container {
+        padding: 13px 5%;
+
+        gap: 12px;
+    }
+
+
+    .header-logo {
+        width: 175px;
+    }
+
+
+    .menu-toggle {
+        top: 28px;
+        right: 5%;
+
+        width: 29px;
+        height: 25px;
+    }
+
+
+    .menu-toggle span {
+        height: 3px;
+    }
+
+
+    .search-box {
+        height: 36px;
+    }
+
+
+    .search-message {
+        left: 5%;
+        right: 5%;
+
+        min-width: auto;
+
+        text-align: center;
+    }
+
+}

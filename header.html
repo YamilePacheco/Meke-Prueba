@@ -1,0 +1,108 @@
+ <!DOCTYPE html>
+
+<header class="site-header">
+
+    <div class="header-container">
+<link rel="stylesheet" href="CSS/header.css">
+
+
+
+<header class="site-header">
+
+    <div class="header-container">
+
+        <!-- LOGO -->
+        <a href="home.html" class="header-logo">
+            <img
+                src="Imagenes/MEKE_Principal_Blanco.png"
+                alt="Meke Card Collector"
+            >
+        </a>
+
+        <!-- CONTENIDO DERECHO -->
+        <div class="header-right">
+
+            <!-- NAVEGACIÓN -->
+            <nav class="main-nav" id="main-nav">
+
+                <a href="home.html#nosotros">
+                    Nosotros
+                </a>
+
+                <a href="catalogo.html">
+                    Catálogo
+                </a>
+
+                <a href="home.html#contacto">
+                    Contáctanos
+                </a>
+
+            </nav>
+
+            <!-- BUSCADOR -->
+            <form
+                class="search-box"
+                id="search-form"
+                action="catalogo.html"
+                method="GET"
+            >
+
+                <input
+                    type="search"
+                    id="search-input"
+                    name="q"
+                    placeholder="Buscar productos..."
+                    aria-label="Buscar productos"
+                    autocomplete="off"
+                >
+
+                <button type="submit" aria-label="Buscar">
+
+                    <svg
+                        class="search-icon"
+                        viewBox="0 0 32 32"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="13"
+                            cy="13"
+                            r="9"
+                        ></circle>
+
+                        <line
+                            x1="20"
+                            y1="20"
+                            x2="28"
+                            y2="28"
+                        ></line>
+                    </svg>
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- CARRITO -->
+        <a
+            href="carrito.html"
+            class="cart-toggle"
+            aria-label="Ir al carrito"
+            title="Mi carrito"
+        >
+
+            <svg
+                class="cart-icon"
+                viewBox="0 0 32 32"
+                aria-hidden="true"
+            >
+                <path d="M3 5h3l3.2 15h15.5l3-11H8"></path>
+                <circle cx="12" cy="26" r="2"></circle>
+                <circle cx="23" cy="26" r="2"></circle>
+            </svg>
+
+        </a>
+
+    </div>
+
+</header>

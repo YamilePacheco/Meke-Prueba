@@ -1,0 +1,1007 @@
+
+/* =========================================================
+   MEKE CARD COLLECTOR
+   CARRITO — DISEÑO AMARILLO TCG
+   Fondo personalizado + tarjetas blancas + banner interactivo
+========================================================= */
+
+/* PALETA DE COLORES */
+
+:root {
+    --bg-color: #F9B95F;
+    --yellow: #FFCB7D;
+    --yellow-light: #FFE0A8;
+    --yellow-dark: #E9A849;
+
+    --white: #FFFFFF;
+    --cream: #FFF9EE;
+    --ink: #54412E;
+    --ink-soft: #8B755D;
+    --border: rgba(255, 255, 255, 0.85);
+
+    --pink: #F5AFA3;
+    --green: #B3D3B9;
+
+    --radius: 24px;
+    --shadow: 0 12px 30px rgba(130, 76, 23, 0.13);
+}
+
+/* =========================================================
+   1. CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    /* TU IMAGEN DE FONDO */
+    background-color: var(--bg-color);
+    background-image: url("../Imagenes/Banner\ Amarillo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--ink);
+   font-family: "Nunito", sans-serif;
+font-weight: 400;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--yellow-dark);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* =========================================================
+   2. CONTENEDOR PRINCIPAL
+========================================================= */
+
+.cart-container {
+    width: min(1400px, 94%);
+    margin: 0 auto;
+    padding: 38px 0 70px;
+}
+
+.cart-header {
+    margin-bottom: 32px;
+    color: var(--white);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 22px;
+    color: var(--white);
+
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: opacity 0.25s ease;
+}
+
+.back-link:hover {
+    opacity: 0.75;
+}
+
+.cart-header h1 {
+    margin: 0 0 8px;
+
+    color: var(--white);
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    text-shadow: 0 2px 8px rgba(142, 84, 27, 0.12);
+}
+
+.cart-header p {
+    margin: 0;
+    color: var(--white);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   3. BANNER INTERACTIVO
+   RESUMEN — DATOS — APARTADO
+========================================================= */
+
+.cart-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+
+    width: 100%;
+    margin: 0 0 34px;
+    padding: 20px 0;
+
+    background: transparent;
+}
+
+/* Cada etapa del banner */
+
+.step {
+    position: relative;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 125px;
+    padding: 16px 12px;
+
+    border: 2px solid transparent;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.13);
+    color: var(--white);
+
+    text-align: center;
+
+    transition:
+        flex 0.45s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* La etapa seleccionada se expande */
+
+.step.active {
+    flex: 1.65;
+
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+
+    border-color: var(--white);
+    box-shadow: 0 8px 22px rgba(129, 79, 25, 0.12);
+}
+
+.step:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.27);
+    transform: translateY(-3px);
+}
+
+/* Número o icono de cada etapa */
+
+.step-number {
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: var(--white);
+    color: var(--yellow-dark);
+
+    font-size: 1.05rem;
+    font-weight: 900;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.step.active .step-number {
+    background: var(--yellow);
+    color: var(--white);
+}
+
+.step-label {
+    font-size: 1rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   4. PANELES PRINCIPALES
+========================================================= */
+
+.cart-panel {
+    padding: clamp(22px, 4vw, 46px);
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow);
+
+    animation: panel-appear 0.35s ease;
+}
+
+.cart-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes panel-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-heading {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--yellow-dark);
+
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.panel-heading h2 {
+    margin: 8px 0 10px;
+
+    color: var(--yellow-dark);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+}
+
+.panel-heading p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+/* =========================================================
+   5. RESUMEN DEL CARRITO
+========================================================= */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, 0.8fr);
+
+    gap: 24px;
+    align-items: start;
+}
+
+.product-list {
+    display: grid;
+    gap: 16px;
+}
+
+/* Tarjetas blancas horizontales */
+
+.product-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 20px;
+
+    border: 2px solid #FFF0D4;
+    border-radius: 26px;
+
+    background: var(--white);
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(166, 111, 38, 0.08);
+}
+
+.product-image {
+    display: grid;
+    place-items: center;
+
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+    background: var(--cream);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-info h3 {
+    margin: 0 0 6px;
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 900;
+}
+
+.product-info p {
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.product-price {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--yellow-dark);
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.quantity-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.quantity {
+    width: 65px;
+    min-height: 36px;
+    padding: 6px;
+
+    border: 1px solid #EADBC2;
+    border-radius: 10px;
+
+    background: var(--cream);
+    color: var(--ink);
+    text-align: center;
+}
+
+.remove-product {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: #FFF0E9;
+    color: #A75F4C;
+
+    font-size: 1.5rem;
+
+    transition: background 0.2s ease;
+}
+
+.remove-product:hover {
+    background: var(--pink);
+}
+
+.empty-cart {
+    padding: 28px;
+
+    border-radius: 20px;
+    background: var(--cream);
+
+    color: var(--ink-soft);
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   6. DETALLES DEL APARTADO
+========================================================= */
+
+.summary-card {
+    padding: 26px;
+
+    border: 2px solid var(--white);
+    border-radius: 26px;
+
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.summary-card h3 {
+    margin: 0 0 24px;
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 900;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+.summary-line strong {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.deposit-line {
+    margin-top: 22px;
+    padding-top: 20px;
+
+    border-top: 2px solid rgba(255, 255, 255, 0.8);
+
+    font-weight: 900;
+}
+
+.summary-note {
+    color: #765A38;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   7. BOTONES
+========================================================= */
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 50px;
+    padding: 14px 22px;
+
+    border: 2px solid transparent;
+    border-radius: 16px;
+
+    font-weight: 900;
+    text-align: center;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.primary-button {
+    background: var(--white);
+    color: #B87B29;
+    border-color: var(--white);
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #FFF3D8;
+    border-color: #FFF3D8;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: #9B712F;
+    border-color: var(--yellow);
+}
+
+.secondary-button:hover {
+    background: #FFF4DE;
+}
+
+.next-step,
+.terms-button {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* =========================================================
+   8. FORMULARIO DE DATOS
+========================================================= */
+
+.customer-form {
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.form-grid label {
+    display: grid;
+    gap: 10px;
+
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 900;
+}
+
+.form-grid input {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+
+    border: 2px solid #F3E4CA;
+    border-radius: 14px;
+
+    background: #FFFCF7;
+    color: var(--ink);
+
+    transition: border-color 0.25s ease;
+}
+
+.form-grid input:focus {
+    border-color: var(--yellow-dark);
+}
+
+.form-note {
+    margin-top: 24px;
+
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-top: 30px;
+}
+
+/* =========================================================
+   9. CONFIRMACIÓN DEL APARTADO
+========================================================= */
+
+.reservation-card {
+    width: min(700px, 100%);
+    margin: 0 auto;
+    padding: clamp(22px, 4vw, 38px);
+
+    border: 2px solid #FFF0D4;
+    border-radius: 26px;
+
+    background: #FFFCF7;
+}
+
+.reservation-icon {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 20px;
+    background: var(--yellow);
+
+    color: var(--white);
+    font-size: 1.8rem;
+}
+
+.reservation-card h3 {
+    color: var(--yellow-dark);
+    font-size: 1.5rem;
+}
+
+.reservation-details {
+    margin: 24px 0;
+}
+
+.reservation-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 16px 0;
+    margin: 0;
+
+    border-bottom: 1px solid #F0E4D1;
+    line-height: 1.6;
+}
+
+.reservation-details span {
+    color: var(--ink-soft);
+}
+
+.reservation-details strong {
+    color: var(--ink);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.reservation-message {
+    padding: 18px;
+
+    border: 1px solid #D0E6D2;
+    border-radius: 16px;
+
+    background: #EFF8ED;
+    color: #315E37;
+
+    line-height: 1.7;
+}
+
+/* =========================================================
+   10. POP-UP DE TÉRMINOS Y CONDICIONES
+========================================================= */
+
+.modal-overlay {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    background: rgba(107, 70, 29, 0.42);
+    backdrop-filter: blur(5px);
+
+    overflow-y: auto;
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.terms-card {
+    display: flex;
+    flex-direction: column;
+
+    width: min(850px, 100%);
+    max-height: calc(100dvh - 40px);
+
+    padding: clamp(22px, 4vw, 42px);
+
+    border: 3px solid var(--white);
+    border-radius: 30px;
+
+    background: var(--white);
+
+    box-shadow: 0 24px 70px rgba(115, 72, 23, 0.22);
+
+    animation: modal-appear 0.35s ease;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.terms-header {
+    flex-shrink: 0;
+}
+
+.terms-header .eyebrow {
+    color: var(--yellow-dark);
+}
+
+.terms-header h2 {
+    margin: 10px 0 14px;
+
+    color: var(--yellow-dark);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+}
+
+.terms-header p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+.terms-content {
+    min-height: 0;
+    padding: 8px 14px 8px 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    color: var(--ink);
+    line-height: 1.8;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--yellow-dark) #FFF3DD;
+}
+
+.terms-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.terms-content::-webkit-scrollbar-track {
+    background: #FFF3DD;
+    border-radius: 10px;
+}
+
+.terms-content::-webkit-scrollbar-thumb {
+    background: var(--yellow-dark);
+    border-radius: 10px;
+}
+
+.terms-content h3 {
+    margin: 20px 0 8px;
+
+    color: #B87B29;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.terms-content p {
+    margin: 0 0 14px;
+    font-size: 0.93rem;
+}
+
+.terms-closing {
+    margin-top: 22px !important;
+    font-weight: 900;
+}
+
+.accept-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    flex-shrink: 0;
+    margin-top: 20px;
+    padding: 18px;
+
+    border: 2px solid #F5E6CC;
+    border-radius: 18px;
+
+    background: #FFFAF0;
+    color: var(--ink);
+
+    font-size: 0.87rem;
+    line-height: 1.7;
+}
+
+.accept-terms input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    accent-color: var(--yellow-dark);
+}
+
+.terms-button {
+    flex-shrink: 0;
+    margin-top: 18px;
+
+    background: var(--yellow);
+    color: #65461F;
+    border-color: var(--yellow);
+}
+
+.terms-button:hover:not(:disabled) {
+    background: var(--yellow-dark);
+    border-color: var(--yellow-dark);
+    color: var(--white);
+}
+
+/* =========================================================
+   11. RESPONSIVE — TABLET Y CELULAR
+========================================================= */
+
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .cart-container {
+        width: 92%;
+        padding-top: 24px;
+    }
+
+    .cart-header {
+        margin-bottom: 20px;
+    }
+
+    .cart-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .cart-steps {
+        gap: 7px;
+        padding: 10px 0;
+        margin-bottom: 22px;
+    }
+
+    .step {
+        min-height: 100px;
+        padding: 10px 5px;
+        gap: 8px;
+        border-radius: 16px;
+    }
+
+    .step.active {
+        flex: 1.45;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .step-label {
+        font-size: 0.78rem;
+        white-space: normal;
+    }
+
+    .cart-panel {
+        padding: 20px 14px;
+        border-radius: 22px;
+    }
+
+    .panel-heading {
+        margin-bottom: 22px;
+    }
+
+    .panel-heading h2 {
+        font-size: 2rem;
+    }
+
+    .product-card {
+        gap: 10px;
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .product-image {
+        width: 74px;
+        height: 88px;
+        border-radius: 12px;
+    }
+
+    .product-info h3 {
+        font-size: 0.9rem;
+    }
+
+    .product-info p {
+        font-size: 0.8rem;
+    }
+
+    .product-price {
+        font-size: 1rem;
+    }
+
+    .quantity-label {
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .remove-product {
+        width: 30px;
+        height: 30px;
+        font-size: 1.2rem;
+    }
+
+    .summary-card {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .reservation-details p {
+        font-size: 0.85rem;
+    }
+
+    .terms-card {
+        padding: 20px 17px;
+        border-radius: 22px;
+    }
+
+    .terms-header h2 {
+        font-size: 1.65rem;
+    }
+
+    .terms-content p {
+        font-size: 0.87rem;
+    }
+
+    .accept-terms {
+        padding: 13px;
+        font-size: 0.81rem;
+    }
+
+    .terms-button {
+        padding: 13px;
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================================
+   12. ACCESIBILIDAD
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

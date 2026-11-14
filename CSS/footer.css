@@ -1,0 +1,505 @@
+/* =========================================================
+   MEKE CARD COLLECTOR
+   FOOTER
+========================================================= */
+
+:root {
+    --footer-green: #B5D2B8;
+    --footer-purple: #787AA8;
+    --footer-dark: #111111;
+    --footer-white: #FFFFFF;
+}
+
+
+/* =========================================================
+   FOOTER GENERAL
+========================================================= */
+
+.site-footer {
+    width: 100%;
+
+    background-color: var(--footer-green);
+
+    color: var(--footer-dark);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.footer-container {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    /* FOOTER MÁS DELGADO */
+    padding: 35px 3.5% 20px;
+
+    display: grid;
+
+    /*
+       Primera columna más pequeña
+       para que el logo no ocupe demasiado espacio.
+    */
+    grid-template-columns:
+        0.9fr
+        1fr
+        1fr
+        1fr
+        1fr;
+
+    gap: 35px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.footer-brand {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: flex-start;
+
+    padding: 0;
+
+}
+
+
+.footer-logo-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+
+.footer-logo-link:hover {
+
+    transform: scale(1.03);
+
+    opacity: 0.85;
+}
+
+
+/*
+   LOGO MÁS PEQUEÑO
+*/
+
+.footer-logo {
+
+    width: 175px;
+
+    max-width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   COLUMNAS
+========================================================= */
+
+.footer-column {
+
+    min-width: 0;
+
+}
+
+
+.footer-column h3 {
+
+    margin: 0 0 12px;
+
+    color: var(--footer-purple);
+
+    font-size: 1.35rem;
+
+    line-height: 1.1;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+.footer-links {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.footer-links a {
+
+    width: fit-content;
+
+    color: var(--footer-dark);
+
+    font-size: 0.92rem;
+
+    line-height: 1.3;
+
+    font-weight: 500;
+
+    text-decoration: none;
+
+    position: relative;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* Línea al pasar el mouse */
+
+.footer-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -3px;
+
+    width: 0;
+
+    height: 2px;
+
+    background-color: var(--footer-purple);
+
+    border-radius: 10px;
+
+    transition: width 0.25s ease;
+}
+
+
+.footer-links a:hover {
+
+    color: var(--footer-purple);
+
+    transform: translateX(3px);
+}
+
+
+.footer-links a:hover::after {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   COPYRIGHT
+========================================================= */
+
+.footer-bottom {
+
+    width: 100%;
+
+    padding: 8px 20px 18px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.footer-bottom p {
+
+    margin: 0;
+
+    color: var(--footer-dark);
+
+    font-size: 0.85rem;
+
+    font-weight: 500;
+}
+
+
+.copyright-symbol {
+
+    font-size: 1.1rem;
+
+    margin-right: 4px;
+}
+
+
+/* =========================================================
+   LÍNEA SOBRE COPYRIGHT
+========================================================= */
+
+.footer-bottom::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 3.5%;
+
+    right: 3.5%;
+
+    bottom: 52px;
+
+    height: 1px;
+
+    background-color:
+        rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .footer-container {
+
+        padding: 30px 4% 18px;
+
+        grid-template-columns:
+            0.8fr
+            1fr
+            1fr
+            1fr;
+
+        gap: 28px;
+    }
+
+
+    .footer-brand {
+
+        grid-column: 1 / -1;
+
+        margin-bottom: 5px;
+    }
+
+
+    .footer-logo {
+
+        width: 160px;
+    }
+
+
+    .footer-column h3 {
+
+        font-size: 1.25rem;
+    }
+
+
+    .footer-links a {
+
+        font-size: 0.88rem;
+    }
+
+
+    .footer-bottom::before {
+
+        left: 4%;
+
+        right: 4%;
+    }
+}
+
+
+/* =========================================================
+   TABLET PEQUEÑA
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .footer-container {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 28px;
+
+        padding: 30px 6% 18px;
+    }
+
+
+    .footer-brand {
+
+        grid-column: 1 / -1;
+
+        justify-content: flex-start;
+
+        margin-bottom: 0;
+    }
+
+
+    .footer-logo {
+
+        width: 155px;
+    }
+
+
+    .footer-column h3 {
+
+        font-size: 1.2rem;
+
+        margin-bottom: 10px;
+    }
+
+
+    .footer-links {
+
+        gap: 6px;
+    }
+
+
+    .footer-links a {
+
+        font-size: 0.86rem;
+    }
+}
+
+
+/* =========================================================
+   MÓVIL
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .footer-container {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 30px 8% 18px;
+    }
+
+
+    .footer-brand {
+
+        justify-content: center;
+
+        text-align: center;
+    }
+
+
+    .footer-logo {
+
+        width: 160px;
+    }
+
+
+    .footer-column {
+
+        text-align: center;
+    }
+
+
+    .footer-column h3 {
+
+        font-size: 1.2rem;
+
+        margin-bottom: 9px;
+    }
+
+
+    .footer-links {
+
+        align-items: center;
+
+        gap: 6px;
+    }
+
+
+    .footer-links a {
+
+        font-size: 0.86rem;
+    }
+
+
+    .footer-bottom {
+
+        padding:
+            5px 20px 18px;
+    }
+
+
+    .footer-bottom::before {
+
+        left: 8%;
+
+        right: 8%;
+
+        bottom: 48px;
+    }
+
+
+    .footer-bottom p {
+
+        font-size: 0.8rem;
+    }
+}
+
+
+/* =========================================================
+   TELÉFONOS PEQUEÑOS
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .footer-container {
+
+        padding: 25px 7% 15px;
+
+        gap: 22px;
+    }
+
+
+    .footer-logo {
+
+        width: 145px;
+    }
+
+
+    .footer-column h3 {
+
+        font-size: 1.1rem;
+    }
+
+
+    .footer-links a {
+
+        font-size: 0.82rem;
+    }
+}

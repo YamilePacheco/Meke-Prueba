@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meke Card Collector</title>
+
+    <link rel="stylesheet" href="CSS/home.css">
+    <script src="Javascript/components.js" defer>
+    </script>
+    <!-- Tipografía -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="header"></div>
+
+
+    <!-- =====================================================
+         SECCIÓN 1 - SOBRE NOSOTROS
+    ====================================================== -->
+
+    <section class="about-section"id="nosotros">
+
+        <!--
+            FONDO:
+
+            Coloca aquí tu imagen de fondo si quieres utilizar
+            una imagen específica.
+
+            También puedes colocarla directamente desde CSS
+            en .about-section.
+        -->
+
+        <div class="about-overlay"></div>
+
+
+        <div class="about-container">
+
+            <!-- CONTENIDO IZQUIERDO -->
+
+            <div class="about-content">
+
+                <h1>Sobre nosotros</h1>
+
+                <p>
+                    En Meke Card Collector compartimos tu pasión
+                    por los juegos de cartas coleccionables.
+                    Desde Cholula, Puebla, construimos un espacio
+                    genuino para jugadores y coleccionistas que
+                    priorizan el cuidado de sus cartas,
+                    la autenticidad y un trato cercano en un
+                    entorno completamente seguro.
+                </p>
+
+
+                <!-- BOTONES -->
+
+                <div class="about-buttons">
+
+                    <!-- Abre el popup -->
+                    <label for="open-modal" class="btn-more">
+                        <span>◆</span>
+                        Conoce más
+                        <span>◆</span>
+                    </label>
+
+
+                    <!-- Lleva a ubicación/contacto -->
+                    <a href="#contacto" class="btn-visit">
+                        Visítanos
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ESPACIO PARA EL LOGO
+            ================================================== -->
+
+            <div class="about-logo">
+
+                <!--
+                    REEMPLAZA ESTA RUTA POR TU LOGO.
+
+                    Ejemplo:
+                    src="img/logo-meke.png"
+                -->
+
+            <div class="about-logo">
+    <img src="https://i.ibb.co/yckHjvb4/MEKE-Icono-Positivo.png" alt="MEKE Icono Positivo">
+</div>
+</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         POPUP / MODAL - NUESTRA ESENCIA
+    ====================================================== -->
+
+    <!--
+        Este checkbox permite abrir/cerrar el popup
+        utilizando solamente HTML + CSS.
+    -->
+
+    <input
+        type="checkbox"
+        id="open-modal"
+        class="modal-toggle"
+    >
+
+
+    <div class="modal">
+
+        <!-- Fondo oscuro que también permite cerrar -->
+        <label
+            for="open-modal"
+            class="modal-background">
+        </label>
+
+
+        <div class="modal-content">
+
+            <!-- Botón cerrar -->
+
+            <label
+                for="open-modal"
+                class="modal-close">
+                ×
+            </label>
+
+
+            <div class="essence-container">
+
+
+                <!-- =================================================
+                     IZQUIERDA
+                ================================================== -->
+
+                <div class="essence-text">
+
+                    <span class="section-label">
+                        NUESTRA ESENCIA
+                    </span>
+
+
+                    <h2>
+                        Tu colección,
+                        <span>tu historia.</span>
+                    </h2>
+
+
+                    <p class="essence-description">
+                        Ya seas un jugador experimentado o estés
+                        comenzando tu colección, queremos que
+                        encuentres un lugar donde puedas disfrutar
+                        de tu afición.
+                    </p>
+
+
+                    <!-- VALORES -->
+
+                    <div class="value-list">
+
+
+                        <div class="value-item">
+
+                            <div class="value-icon">
+                                ✓
+                            </div>
+
+                            <div>
+                                <h3>Autenticidad</h3>
+
+                                <p>
+                                    Cartas y productos confiables.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="value-item">
+
+                            <div class="value-icon">
+                                ✓
+                            </div>
+
+                            <div>
+                                <h3>Seguridad</h3>
+
+                                <p>
+                                    Calidad y un espacio seguro
+                                    para todos.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="value-item">
+
+                            <div class="value-icon">
+                                ✓
+                            </div>
+
+                            <div>
+                                <h3>Comunidad</h3>
+
+                                <p>
+                                    Un espacio para compartir
+                                    tu pasión.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DERECHA - CARTA / IMAGEN
+                ================================================== -->
+
+                <div class="card-container">
+
+                    <div class="collector-card">
+
+                        <span class="card-top-left">
+                            MEKE
+                        </span>
+
+                        <span class="card-top-right">
+                            COLLECTOR
+                        </span>
+
+
+                        <!--
+                            ESPACIO PARA EL LOGO.
+
+                            Sustituye la ruta por tu imagen.
+                        -->
+
+                        <div class="card-logo">
+
+                            <img
+                                src="https://i.ibb.co/qYfGZqN8/Quien-es-esta-mekelosa.png" 
+        alt="Quién es esta Mekelosa">
+                            
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span>PLAY</span>
+
+                            <span>COLLECT</span>
+
+                            <span>SHARE</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         SECCIÓN 2 - UBICACIÓN Y CONTACTO
+    ====================================================== -->
+
+    <section
+        class="contact-section"
+        id="contacto"
+    >
+
+        <div class="contact-container">
+
+
+            <!-- =================================================
+                 UBICACIÓN
+            ================================================== -->
+
+            <div class="location-content">
+
+                <h2>Ubicación</h2>
+
+
+                <p class="address">
+                    Cam. Real a Momoxpan 1622-A Local 13
+                    Lázaro Cárdenas, San Andrés Cholula,
+                    72805 Puebla, México.
+                </p>
+
+
+                <!--
+                    Botón funcional.
+
+                    Al presionarlo intenta copiar la dirección
+                    al portapapeles.
+                -->
+
+                <button
+                    class="copy-button"
+                    onclick="navigator.clipboard.writeText('Cam. Real a Momoxpan 1622-A Local 13, Lázaro Cárdenas, San Andrés Cholula, 72805 Puebla, México.'); this.innerText='¡Dirección copiada!'"
+                >
+                    Copiar dirección
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CONTACTO
+            ================================================== -->
+
+            <div class="social-content">
+
+                <h2>Contacto</h2>
+
+
+                <!-- FACEBOOK -->
+
+                <a
+                    href="https://www.facebook.com/share/1JkMwFG4En/"
+                    class="social-link"
+                    target="_blank"
+                >
+
+                    <span>Facebook</span>
+
+                    <span class="social-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+
+
+                <!-- INSTAGRAM -->
+
+                <a
+                    href="https://www.instagram.com/mekecardcollector?stkn=ZTI4N20weWs5aGQ%3D"
+                    class="social-link"
+                    target="_blank"
+                >
+
+                    <span>Instagram</span>
+
+                    <span class="social-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+
+
+                <!-- TIKTOK -->
+
+                <a
+                    href="https://www.tiktok.com/@meke.card.collect?_r=1&_t=ZS-9A7p4AaMcq8"
+                    class="social-link"
+                    target="_blank"
+                >
+
+                    <span>TikTok</span>
+
+                    <span class="social-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+
+
+                <!-- CORREO -->
+            <a
+            href="mailto:mekecardcollector@gmail.com"
+            class="social-link"
+            target="_blank"
+            >
+
+
+            <span>Correo</span>
+
+
+
+            <span class="social-arrow">
+            ↗
+            </span>
+
+            </a>
+
+
+
+
+
+
+                <!-- WHATSAPP -->
+
+                <a
+                    href="https://chat.whatsapp.com/JMdJVbfpMZw1BqQAqVOVix"
+                    class="social-link"
+                    target="_blank"
+                >
+
+                    <span>WhatsApp</span>
+
+                    <span class="social-arrow">
+                        ↗
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<div id="footer"></div>
+</body>
+</html>

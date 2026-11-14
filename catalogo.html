@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | Meke Card Collector</title>
+
+    <!-- TIPOGRAFÍA -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/catalogo.css">
+
+    <!-- COMPONENTES -->
+    <script src="Javascript/components.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <main class="catalogo">
+
+        <!-- =================================================
+        TÍTULO (pastilla morada pegada al borde izquierdo)
+        ================================================== -->
+        <header class="catalogo-header">
+            <h1 class="catalogo-title">
+                <span class="title-diamond" aria-hidden="true"></span>
+                COLECCIÓN
+                <span class="title-diamond" aria-hidden="true"></span>
+            </h1>
+        </header>
+
+
+        <!-- =================================================
+        CATEGORÍAS
+        El valor de data-category debe coincidir con las
+        claves de "productos" en catalogo.js
+        ================================================== -->
+        <nav class="category-menu" role="tablist" aria-label="Categorías de productos">
+
+            <button class="category-button category-tcg active"
+                    data-category="tcg" role="tab"
+                    aria-selected="true" aria-controls="carousel" type="button">
+                TCG
+            </button>
+
+            <button class="category-button category-backpacks"
+                    data-category="mochilas" role="tab"
+                    aria-selected="false" aria-controls="carousel" type="button">
+                MOCHILAS
+            </button>
+
+            <button class="category-button category-accessories"
+                    data-category="accesorios" role="tab"
+                    aria-selected="false" aria-controls="carousel" type="button">
+                ACCESORIOS
+            </button>
+
+        </nav>
+
+
+        <!-- =================================================
+        MENSAJE DE RESULTADOS DE BÚSQUEDA
+        Aparece debajo de las categorías y antes de los productos.
+        ================================================== -->
+        <p id="search-results-message"
+           class="search-results-message"
+           aria-live="polite"></p>
+
+
+        <!-- =================================================
+        CARRUSEL
+        Las tarjetas se generan desde Google Sheets (JS).
+        ================================================== -->
+        <section class="carousel" id="carousel" aria-roledescription="carrusel" aria-label="Productos">
+
+            <!-- ROMBO IZQUIERDO -->
+            <button class="carousel-arrow carousel-arrow-left" type="button" aria-label="Producto anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>
+            </button>
+
+            <!-- VENTANA VISIBLE -->
+            <div class="carousel-viewport" tabindex="0" aria-live="polite">
+                <div class="carousel-track">
+                    <!-- Aquí se insertan las .product-card -->
+                </div>
+            </div>
+
+            <!-- ROMBO DERECHO -->
+            <button class="carousel-arrow carousel-arrow-right" type="button" aria-label="Siguiente producto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg>
+            </button>
+
+        </section>
+
+        <!-- Contador: "Mostrando 1–3 de 8" -->
+        <p class="carousel-counter" aria-live="polite"></p>
+
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JAVASCRIPT DEL CATÁLOGO -->
+    <script src="Google Sheet/catalogo.js" defer></script>
+
+</body>
+</html>
