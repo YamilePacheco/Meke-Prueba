@@ -63,6 +63,9 @@ const confirmAnticipo = document.getElementById("confirm-deposit");
 const botonApartar    = document.getElementById("reserve-button");
 const mensajeApartado = document.getElementById("reservation-message");
 
+const bloqueConfirmar = document.getElementById("confirm-block");
+const botonConfirmar  = document.getElementById("confirm-button");
+
 const modalTerminos = document.getElementById("terms-modal");
 const casillaTerminos = document.getElementById("accept-checkbox");
 const botonAceptar = document.getElementById("accept-terms-button");
@@ -293,6 +296,7 @@ function irAPaso(nombre) {
     if (destino === "apartado") llenarConfirmacion();
 
     mensajeApartado.hidden = true;
+    ocultarConfirmacion();
 
     document.querySelector(".cart-steps")
         .scrollIntoView({ behavior: "smooth", block: "start" });
@@ -338,7 +342,7 @@ function crearMensajeApartado(carrito, numeroPedido) {
 
     return [
         "Hola, quiero solicitar un apartado en MEKE Card Collector.",
-        `No. de pedido: ${numeroPedido}`,
+        ...(numeroPedido ? [`No. de pedido: ${numeroPedido}`] : []),
         "",
         `Titular: ${datos["nombre"].value.trim()}`,
         `Edad: ${datos["edad"].value}`,
@@ -421,39 +425,72 @@ async function registrarPedido(carrito) {
     }
 }
 
-botonApartar.addEventListener("click", async () => {
+// ----- Utilidades del bloque de confirmación -----
 
-    if (botonApartar.disabled) return;
+function ocultarConfirmacion() {
+    bloqueConfirmar.hidden = true;
+    botonApartar.textContent = "Enviar apartado por WhatsApp";
+}
+
+function mostrarConfirmacion() {
+    bloqueConfirmar.hidden = false;
+    botonApartar.textContent = "Abrir WhatsApp de nuevo";
+}
+
+function configuracionIncompleta() {
+    return WHATSAPP_NUMERO.includes("X") || APPS_SCRIPT_URL.startsWith("PEGA_AQUI");
+}
+
+// ----- PASO A: primero se envía el mensaje por WhatsApp -----
+
+botonApartar.addEventListener("click", () => {
 
     const carrito = leerCarrito();
 
     if (carrito.length === 0) { irAPaso("resumen"); return; }
     if (!formulario.checkValidity()) { irAPaso("datos"); return; }
 
-    if (WHATSAPP_NUMERO.includes("X") || APPS_SCRIPT_URL.startsWith("PEGA_AQUI")) {
+    if (configuracionIncompleta()) {
         console.error("Falta configurar WHATSAPP_NUMERO o APPS_SCRIPT_URL en carrito.js");
         mostrarMensajeApartado(
-            "No se pudo registrar el apartado porque falta configurar la tienda."
+            "No se pudo preparar el apartado porque falta configurar la tienda."
         );
         return;
     }
 
-    const textoOriginal = botonApartar.textContent;
-    botonApartar.disabled = true;
-    botonApartar.textContent = "Registrando apartado…";
-    mensajeApartado.hidden = true;
+    // Todavía no hay número de pedido: se genera hasta confirmar en la página
+    const url =
+        `https://wa.me/${WHATSAPP_NUMERO}?text=` +
+        encodeURIComponent(crearMensajeApartado(carrito));
 
-    // Se abre ahora (con el clic) para que el navegador no bloquee WhatsApp después
-    const ventanaWhatsApp = window.open("about:blank", "_blank");
+    abrirEnlace(url);
+
+    mostrarConfirmacion();
+    mostrarMensajeApartado(
+        "Envía el mensaje en WhatsApp y después regresa aquí para confirmar tu apartado.",
+        url
+    );
+});
+
+// ----- PASO B: después se confirma en la página (registro + número de pedido) -----
+
+botonConfirmar.addEventListener("click", async () => {
+
+    if (botonConfirmar.disabled) return;
+
+    const carrito = leerCarrito();
+
+    if (carrito.length === 0) { irAPaso("resumen"); return; }
+    if (!formulario.checkValidity()) { irAPaso("datos"); return; }
+
+    const textoOriginal = botonConfirmar.textContent;
+    botonConfirmar.disabled = true;
+    botonApartar.disabled = true;
+    botonConfirmar.textContent = "Confirmando apartado…";
+    mensajeApartado.hidden = true;
 
     try {
         const numeroPedido = await registrarPedido(carrito);
-
-        const url =
-            `https://wa.me/${WHATSAPP_NUMERO}?text=` +
-            encodeURIComponent(crearMensajeApartado(carrito, numeroPedido));
-
-        if (ventanaWhatsApp) ventanaWhatsApp.location.href = url;
 
         // Carrito y formulario limpios
         guardarCarrito([]);
@@ -462,25 +499,21 @@ botonApartar.addEventListener("click", async () => {
         irAPaso("resumen");
 
         alert(
-            `¡Pedido apartado! Tu número de pedido es ${numeroPedido}.\n\n` +
-            "Envía el mensaje de WhatsApp para coordinar el anticipo."
+            `¡Apartado confirmado! Tu número de pedido es ${numeroPedido}.\n\n` +
+            "Menciónalo en tu conversación de WhatsApp para coordinar el anticipo."
         );
-
-        // Si el navegador bloqueó la ventana, se abre en esta misma pestaña
-        if (!ventanaWhatsApp) window.location.href = url;
 
     } catch (error) {
         console.error("No se pudo registrar el pedido:", error);
 
-        if (ventanaWhatsApp) ventanaWhatsApp.close();
-
         mostrarMensajeApartado(
-            "No se pudo registrar tu apartado. Revisa tu conexión e inténtalo de nuevo; tu carrito sigue intacto."
+            "No se pudo confirmar tu apartado. Revisa tu conexión e inténtalo de nuevo; tu carrito sigue intacto."
         );
 
     } finally {
+        botonConfirmar.disabled = false;
         botonApartar.disabled = false;
-        botonApartar.textContent = textoOriginal;
+        botonConfirmar.textContent = textoOriginal;
     }
 });
 
