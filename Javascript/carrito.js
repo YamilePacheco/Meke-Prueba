@@ -428,12 +428,12 @@ async function registrarPedido(carrito) {
 // ----- Utilidades del bloque de confirmación -----
 
 function ocultarConfirmacion() {
-    bloqueConfirmar.hidden = true;
+    if (bloqueConfirmar) bloqueConfirmar.hidden = true;
     botonApartar.textContent = "Enviar apartado por WhatsApp";
 }
 
 function mostrarConfirmacion() {
-    bloqueConfirmar.hidden = false;
+    if (bloqueConfirmar) bloqueConfirmar.hidden = false;
     botonApartar.textContent = "Abrir WhatsApp de nuevo";
 }
 
@@ -474,7 +474,7 @@ botonApartar.addEventListener("click", () => {
 
 // ----- PASO B: después se confirma en la página (registro + número de pedido) -----
 
-botonConfirmar.addEventListener("click", async () => {
+if (botonConfirmar) botonConfirmar.addEventListener("click", async () => {
 
     if (botonConfirmar.disabled) return;
 
